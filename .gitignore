@@ -44,5 +44,39 @@ app.*.map.json
 /android/app/release
 
 
-# API Key from company
-armech-nelayango-pos-firebase-adminsdk-tugn7-c5f8f74a44.json
+# API keys, secrets and credentials
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart
+*adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+credentials*.json
+secrets*.json
+
+# Signing material (never commit these)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+key.properties
+secrets.properties
+local.properties
+
+# Local app data and backups
+*.hive
+*.sqlite
+*.db
+
+# Build outputs that should never be committed
+*.apk
+*.aab
+*.ipa

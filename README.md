@@ -1,72 +1,67 @@
-<h1><b>NelayanGO POS</b></h1>
+# Multi POS
 
-This mobile application helps admin and users to manage ticketing system and print via POS thermal device
+An offline-first point of sale app for small shops. Products, staff, sales and
+settings live on the device with Hive, so the app keeps working without an
+account or an internet connection.
 
-<h2>Features</h2>
-<ul>
-    <li><strong>Item Management</strong>: Add, update, and delete inventory items.</li>
-    <li><strong>Service Ticketing System</strong>: Create and track service tickets.</li>
-    <li><strong>POS Printing</strong>: Print receipts directly to a POS device.</li>
-    <li><strong>Firebase Integration</strong>: Secure and scalable backend support.</li>
-</ul>
+## Features
 
-<h2>Tech Stack</h2>
-<ul>
-    <li><strong>Frontend</strong>: Flutter</li>
-    <li><strong>Backend</strong>: Firebase (Firestore, Authentication, Cloud Functions)</li>
-    <li><strong>POS Integration</strong>: Thermal printer support</li>
-</ul>
+- **Register**: searchable catalogue, category filters, cart, cash/card/QR
+  checkout and automatic change calculation.
+- **Products**: create, edit and delete items, with an optional photo and a
+  colour tile for items without one.
+- **Reports**: revenue trend, payment breakdown, top sellers, transaction
+  history and a PDF export.
+- **Receipts**: 80mm PDF receipts and a sales report, plus optional ESC/POS
+  printing to a paired Bluetooth thermal printer.
+- **Staff**: cashier and manager profiles that can be activated or hidden from
+  the register.
+- **Settings**: store details, currency, tax, light/dark theme and printer
+  pairing.
+- **Sample data**: fills an empty install with demo products and sales so the
+  screens are easy to explore.
 
-**<h3>Key Features:</h3>**
+## Getting started
 
-**User Login:**
-<br>Secure user authentication and session management.</br>
-Displays basic user information upon successful login.
+```bash
+flutter pub get
+flutter run
+```
 
-**<br>Item and User Management:</br>**
-Add, update, and delete user information and inventory items.
+Requires Flutter 3.50 or newer and Dart 3.14 or newer.
 
-**<br>Service Ticketing System</br>**
-Provide calculation and ticketing system for item and service
+### Platforms
 
-**<br>Thermal Bluetooth Printer</br>**
-Allows users to print the receipt via thermal printer device using bluetooth functionality
+Android, iOS, web, Windows, macOS and Linux scaffolds are included.
 
-**<br>Provide History Tracking Table:</br>**
-Displays a list of receipt history and calculation of ticket sales per day/month and years.
+- Bluetooth thermal printing works on Android and other platforms where the
+  `print_bluetooth_thermal` plugin is available. Elsewhere the app still prints
+  PDF receipts through the system print dialog.
+- On Android, pair the printer in system Bluetooth settings, then choose it
+  under **More → Store settings → Receipt printer**.
 
-<h2><b>Technologies Used:</b></h2>
+## Data
 
-**Programming Language:**
-Dart[Flutter]
+Everything is stored locally in Hive boxes (`products`, `staff`, `sales`,
+`settings`). There is no cloud sync, no authentication and no Firebase.
 
-**Mobile Platform:** Android
+**More → Reset everything** clears all local data. Use it before handing a
+device to someone else.
 
-**Database/API:** Firebase
+## Project layout
 
-<h1>Getting Started</h1>
+```
+lib/
+  app/          router, routes, theme and app root
+  core/         models, Hive-backed store, receipts and utilities
+  ui/           dashboard, register, products, reports, more and widgets
+test/           store, formatter and widget tests
+```
 
-  <p>1. <strong>Clone the repository:</strong></p>
-  <pre><code>git clone <repository_url></code></pre>
+## Checks
 
-  <p>2. <strong>Install dependencies:</strong></p>
-  <ul>
-    <li>Follow the instructions for installing necessary libraries and dependencies (e.g., mapping SDKs, location services).</li>
-  </ul>
-
-  <p>3. <strong>Run the application:</strong></p>
-  <ul>
-    <li>Build and run the application on your chosen mobile device or emulator.</li>
-  </ul>
-
-  <h2>Contributing</h2>
-
-  <p>Contributions are welcome! Please follow these guidelines:</p>
-
-  <ol>
-    <li>Fork the repository.</li>
-    <li>Create a new branch for your feature or bug fix.</li>
-    <li>Make your changes and commit them with clear and concise messages.</li>
-    <li>Create a pull request to the main branch.</li>
-  </ol>
-
+```bash
+flutter analyze
+flutter test
+flutter build web
+```

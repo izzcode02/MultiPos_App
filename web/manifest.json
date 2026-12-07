@@ -1,12 +1,12 @@
 {
-    "name": "nelayanpos",
-    "short_name": "nelayanpos",
+    "name": "Multi POS",
+    "short_name": "Multi POS",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F4F7F6",
+    "theme_color": "#0F766E",
+    "description": "Offline-first point of sale for small shops.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

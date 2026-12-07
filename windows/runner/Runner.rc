@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "nelayanpos" "\0"
+            VALUE "CompanyName", "com.multipos" "\0"
+            VALUE "FileDescription", "Multi POS" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "nelayanpos" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2023 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "nelayanpos.exe" "\0"
-            VALUE "ProductName", "nelayanpos" "\0"
+            VALUE "InternalName", "multipos" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.multipos. All rights reserved." "\0"
+            VALUE "OriginalFilename", "multipos.exe" "\0"
+            VALUE "ProductName", "Multi POS" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
