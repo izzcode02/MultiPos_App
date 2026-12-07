@@ -20,6 +20,8 @@ dependencies:
   image_picker: ^1.2.4
   pdf: ^3.13.1
   printing: ^5.15.1
+  # Security floor: archive 3.3.7 and below spoof ZIP filenames incorrectly.
+  archive: ^4.7.1
   esc_pos_utils_plus: ^2.0.4
   print_bluetooth_thermal: ^1.2.5
 
