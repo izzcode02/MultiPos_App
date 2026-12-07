@@ -1,30 +1,63 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:nelayanpos/main.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:multipos/app/theme.dart';
+import 'package:multipos/core/utils/formatters.dart';
+import 'package:multipos/ui/widgets/empty_state.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('formatters', () {
+    test('money is rounded to two decimals', () {
+      expect(roundMoney(12.345), 12.35);
+      expect(roundMoney(0.1 + 0.2), 0.3);
+      expect(formatMoney(12.5, 'RM'), 'RM 12.50');
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('compact money shortens large values', () {
+      expect(formatCompactMoney(950, 'RM'), 'RM 950.00');
+      expect(formatCompactMoney(12500, 'RM'), 'RM 12.5k');
+      expect(formatCompactMoney(2400000, 'RM'), 'RM 2.4m');
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('names produce initials safely', () {
+      expect(firstLetterOf('  espresso '), 'E');
+      expect(firstLetterOf(''), '?');
+      expect(initialsOf('Aina Rahman'), 'AR');
+      expect(initialsOf('Siti'), 'S');
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('day boundaries are inclusive helpers', () {
+      final noon = DateTime(2026, 4, 9, 12);
+      final start = startOfDay(noon);
+      final end = endOfDay(noon);
+      expect(isSameDay(start, noon), isTrue);
+      expect(end.isAfter(noon), isTrue);
+    });
+  });
+
+  testWidgets('empty state shows its message and action', (tester) async {
+    var tapped = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: Scaffold(
+          body: EmptyState(
+            icon: Icons.inventory_2_outlined,
+            title: 'No products yet',
+            message: 'Add your first product to begin.',
+            action: FilledButton(
+              onPressed: () => tapped = true,
+              child: const Text('Add product'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('No products yet'), findsOneWidget);
+    expect(find.text('Add your first product to begin.'), findsOneWidget);
+
+    await tester.tap(find.text('Add product'));
+    expect(tapped, isTrue);
   });
 }
